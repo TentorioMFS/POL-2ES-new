@@ -74,7 +74,7 @@ ANSWER_PALETTE = [
 # QUESTIONS LOAD
 # ==================================================
 
-QUESTION_FILE = os.environ.get("POLES_QUESTIONS", "question1.json")
+QUESTION_FILE = os.environ.get("POLES_QUESTIONS", "question1_formula.json")
 path = os.path.join(APP_DIR, QUESTION_FILE)
 
 try:
