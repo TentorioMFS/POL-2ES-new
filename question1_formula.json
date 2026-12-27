@@ -1,0 +1,2067 @@
+{
+  "entry_branch": {
+    "type": "branch",
+    "question": "Which phase do you want to assess?",
+    "options": [
+      "Organic phase",
+      "Aqueous phase",
+      "Organic + Aqueous phase"
+    ],
+    "branches": {
+      "Organic phase": {
+        "categories": {
+          "①Diluent preparation": [
+            {
+              "type": "mcq",
+              "question": "1) Number of steps required (mixing, heating, cooling, filtration, drying, solvent removal and other required treatments. Simple weighing and transfer operations should not be counted separately)",
+              "answers": {
+                "more than 4 steps": 0,
+                "3-4": 2,
+                "1-2": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "2) Severity of the conditions required for organic phase preparation",
+              "answers": {
+                "Requires intensive heating and/or demanding conditions (e.g. high vacuum, inert atmosphere or specialized equipment)": 0,
+                "Requires moderate-to-high heating for prolonged periods and/or additional controlled conditions (e.g. vacuum or inert atmosphere)": 1,
+                "Requires moderate heating for relatively short periods, possibly combined with additional controlled conditions": 2,
+                "Requires mild heating for prolonged periods, without additional controlled conditions": 3,
+                "Requires mild heating for short periods, without additional controlled conditions": 4,
+                "Can be prepared at ambient temperature by simple mixing, without additional treatments": 5
+              }
+            },
+            {
+              "type": "numeric",
+              "question": "3) Time required for the preparation (minutes)",
+              "value_min": 0.1,
+              "value_max": 1000,
+              "default_value": 5,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 120,
+              "target": 5
+            },
+            {
+              "type": "mcq",
+              "question": "4) Reproducibility of organic phase preparation",
+              "answers": {
+                "Preparation is highly sensitive to small variations in operating conditions, resulting in inconsistent properties": 0,
+                "Significant batch-to-batch variability is expected, requiring frequent adjustments": 1,
+                "Good reproducibility is achievable under controlled preparation conditions": 3,
+                "Preparation is straightforward and consistently produces the same organic phase properties": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "5) Volatility of the diluent components",
+              "answers": {
+                "High volatility, resulting in significant evaporative losses and potential operator exposure": 0,
+                "Moderate volatility, requiring specific measures to control evaporative losses": 1,
+                "Low volatility, with limited evaporative losses under process conditions": 3,
+                "Negligible volatility under process conditions": 5
+              }
+            }
+          ],
+          "②Ligand preparation": [
+            {
+              "type": "branch_gate",
+              "question": "How is the ligand obtained?",
+              "options": [
+                "Purchased commercially",
+                "Synthesized in the laboratory"
+              ],
+              "branches": {
+                "Purchased commercially": [
+                  {
+                    "type": "mcq",
+                    "question": "1) Purchase cost of the ligand at laboratory scale",
+                    "answers": {
+                      "Very high cost": 0,
+                      "High cost": 1,
+                      "Moderate cost": 3,
+                      "Low cost": 4,
+                      "Very low cost": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "2) Commercial availability of the ligand",
+                    "answers": {
+                      "Custom synthesis required; not routinely available": 0,
+                      "Available from a single specialized supplier": 2,
+                      "Available from multiple specialized suppliers": 4,
+                      "Widely available from multiple suppliers": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "3) Ligand solubility and need for a co-solvent",
+                    "answers": {
+                      "Poor solubility; co-solvent required": 0,
+                      "Limited solubility": 1,
+                      "Good solubility; co-solvent not required": 3,
+                      "Excellent solubility; co-solvent not required": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "4) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
+                    "value_min": 0.001,
+                    "value_max": 2,
+                    "default_value": 0.3,
+                    "step": 0.001,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        0.05,
+                        5
+                      ],
+                      [
+                        0.1,
+                        4
+                      ],
+                      [
+                        0.2,
+                        3
+                      ],
+                      [
+                        0.5,
+                        2
+                      ],
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "max_score": 5
+                  }
+                ],
+                "Synthesized in the laboratory": [
+                  {
+                    "type": "mcq",
+                    "question": "1) Number of synthetic steps required to obtain the ligand from commercially available starting materials",
+                    "answers": {
+                      "5 or more steps": 1,
+                      "4 steps": 2,
+                      "3 steps": 3,
+                      "2 steps": 4,
+                      "1 step": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "2) Overall isolated yield of ligand synthesis (%)",
+                    "value_min": 1,
+                    "value_max": 100,
+                    "default_value": 50,
+                    "step": 1,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        1,
+                        0
+                      ],
+                      [
+                        20,
+                        1
+                      ],
+                      [
+                        40,
+                        2
+                      ],
+                      [
+                        60,
+                        3
+                      ],
+                      [
+                        75,
+                        4
+                      ],
+                      [
+                        100,
+                        5
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "3) Purification requirements for the isolated ligand",
+                    "answers": {
+                      "Multiple or preparative purification steps": 1,
+                      "Column chromatography": 2,
+                      "Recrystallization or liquid-liquid extraction": 3,
+                      "Simple washing or filtration": 4,
+                      "No purification required": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "4) Purchase cost of the reagents at laboratory scale",
+                    "answers": {
+                      "Very high cost": 0,
+                      "High cost": 1,
+                      "Moderate cost": 3,
+                      "Low cost": 4,
+                      "Very low cost": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "5) Hazard classification of reagents used for ligand synthesis (CLP/GHS)",
+                    "answers": {
+                      "Presence of highly hazardous substances (e.g. CMR Category 1A/1B or acute toxicity Category 1–2)": 0,
+                      "Presence of substances with severe health or environmental hazards": 1,
+                      "Presence of harmful, corrosive or sensitising substances": 2,
+                      "Presence of mainly irritant, flammable or mildly hazardous substances": 4,
+                      "All reagents are unclassified or present only minor hazards": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "6) Time required for synthesis (hours)",
+                    "value_min": 1,
+                    "value_max": 1000,
+                    "default_value": 50,
+                    "step": 1,
+                    "scoring_mode": "log_linear",
+                    "worst": 1000,
+                    "target": 1,
+                    "max_score": 5
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "7) Ligand solubility and need for a co-solvent",
+                    "answers": {
+                      "Poor solubility; co-solvent required": 0,
+                      "Limited solubility": 1,
+                      "Good solubility; co-solvent not required": 3,
+                      "Excellent solubility; co-solvent not required": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "8) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
+                    "value_min": 0.001,
+                    "value_max": 2,
+                    "default_value": 0.3,
+                    "step": 0.001,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        0.05,
+                        5
+                      ],
+                      [
+                        0.1,
+                        4
+                      ],
+                      [
+                        0.2,
+                        3
+                      ],
+                      [
+                        0.5,
+                        2
+                      ],
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "max_score": 5
+                  }
+                ]
+              }
+            }
+          ],
+          "③Extraction efficiency": [
+            {
+              "type": "numeric",
+              "question": "1) Extraction efficiency (target element) at process conditions (%)",
+              "value_min": 1,
+              "value_max": 100,
+              "default_value": 90,
+              "step": 1,
+              "scoring_mode": "logarithmic",
+              "score_points": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  50,
+                  1
+                ],
+                [
+                  75,
+                  2
+                ],
+                [
+                  90,
+                  3
+                ],
+                [
+                  95,
+                  3.5
+                ],
+                [
+                  97,
+                  4
+                ],
+                [
+                  99.5,
+                  5
+                ]
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "numeric",
+              "question": "2) Time required to reach extraction equilibrium (minutes)",
+              "value_min": 0.1,
+              "value_max": 300,
+              "default_value": 10,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 300,
+              "target": 1
+            },
+            {
+              "type": "numeric",
+              "question": "3) Viscosity at process temperature (mPa·s)",
+              "value_min": 0.1,
+              "value_max": 1000,
+              "default_value": 5,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 100,
+              "target": 1
+            },
+            {
+              "type": "numeric",
+              "question": "4) Single-stage back-extraction efficiency without an aqueous-phase complexing ligand (%)",
+              "description": "Evaluate the percentage of extracted elements transferred from the organic phase to the aqueous phase in a single back-extraction stage, in the absence of a complexing ligand in the aqueous phase.",
+              "value_min": 1,
+              "value_max": 100,
+              "default_value": 50,
+              "step": 1,
+              "scoring_mode": "logarithmic",
+              "score_points": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  30,
+                  2
+                ],
+                [
+                  50,
+                  3
+                ],
+                [
+                  75,
+                  4
+                ],
+                [
+                  95,
+                  5
+                ]
+              ]
+            },
+            {
+              "type": "mcq",
+              "question": "5) Dependence of extraction performance on aqueous-phase acidity",
+              "answers": {
+                "Extraction performance is strongly affected by acidity, with a narrow optimal acidity range": 0,
+                "Extraction performance is significantly affected by acidity, requiring strict acidity control": 1,
+                "Extraction performance varies with acidity, requiring some adjustment of operating conditions": 2,
+                "Extraction performance is moderately affected by acidity, but remains acceptable over a relatively broad range": 3,
+                "Extraction performance is only slightly affected by acidity": 4,
+                "Extraction performance remains essentially unchanged over the relevant acidity range": 5
+              }
+            },
+            {
+              "type": "gate",
+              "question": "6) Is separation between target and competing species required?",
+              "sub_question": {
+                "type": "numeric",
+                "question": "6a) Separation between the target element and the main interferent (SF) under process conditions",
+                "value_min": 1,
+                "value_max": 1000,
+                "default_value": 5,
+                "step": 0.1,
+                "scoring_mode": "log_linear",
+                "max_score": 5,
+                "worst": 1,
+                "target": 1000
+              }
+            }
+          ],
+          "④Stability of the system": [
+            {
+              "type": "mcq",
+              "question": "1) Physical stability of the organic phase during storage",
+              "answers": {
+                "Rapid phase separation, precipitation or solidification during storage": 0,
+                "Significant changes in appearance or partial precipitation": 1,
+                "Limited changes in appearance, without significant precipitation": 3,
+                "No detectable changes in appearance or physical state during storage": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "2) Phase disengagement and phase stability after contact with the aqueous phase",
+              "answers": {
+                "Persistent emulsion formation, incomplete phase separation, or third-phase formation": 0,
+                "Slow phase separation or significant interfacial accumulation, without persistent emulsions": 1,
+                "Complete phase separation with moderate disengagement time and no persistent emulsions": 3,
+                "Rapid and complete phase separation, with a clear interface and no emulsion or third-phase formation": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "3) Formation of hydrophilic degradation products during operation",
+              "answers": {
+                "Extensive formation, severely affecting system stability or performance": 0,
+                "Significant formation, with an evident impact on system stability": 1,
+                "Detectable formation with limited impact on system stability": 2,
+                "Minor formation, with negligible impact on system stability": 4,
+                "Negligible or none detected": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "4) Chemical stability of the organic phase after contact with the aqueous phase under process conditions",
+              "answers": {
+                "Significant chemical degradation, with substantial changes in organic phase composition": 0,
+                "Moderate chemical degradation, with detectable changes in organic phase composition": 2,
+                "Minor chemical degradation, with no significant changes in organic phase composition": 4,
+                "No detectable chemical degradation under the intended operating conditions": 5
+              }
+            },
+            {
+              "type": "gate",
+              "question": "5) Is resistance to high radiation doses required?",
+              "sub_question": {
+                "type": "numeric",
+                "question": "Absorbed dose at which the extraction efficiency is reduced by 5%",
+                "value_min": 1,
+                "value_max": 1000,
+                "default_value": 100,
+                "step": 1,
+                "scoring_mode": "logarithmic",
+                "score_points": [
+                  [
+                    25,
+                    0
+                  ],
+                  [
+                    100,
+                    2
+                  ],
+                  [
+                    250,
+                    4
+                  ],
+                  [
+                    500,
+                    5
+                  ]
+                ],
+                "max_score": 5
+              }
+            },
+            {
+              "type": "gate",
+              "question": "6) Is selectivity at high radiation doses relevant for the intended application?",
+              "sub_question": {
+                "type": "numeric",
+                "question": "Absorbed dose at which the separation factor (SF) decreases by 10%",
+                "value_min": 1,
+                "value_max": 1000,
+                "default_value": 100,
+                "step": 1,
+                "scoring_mode": "log_linear",
+                "max_score": 5,
+                "worst": 25,
+                "target": 500
+              }
+            }
+          ],
+          "⑤Sustainability": [
+            {
+              "type": "mcq",
+              "question": "1) Hazard profile of the organic phase components (based on CLP hazard classifications)",
+              "answers": {
+                "Contains components classified as CMR category 1A/1B, Acute Toxicity category 1-2 or Aquatic Acute 1 / Chronic 1": 0,
+                "Contains components classified as CMR category 2 or Aquatic Chronic 2": 1,
+                "Contains components classified only for other, lower-severity health or environmental hazards": 3,
+                "None of the components is classified as hazardous under CLP": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "2) Environmental persistence and biodegradability of organic phase components",
+              "answers": {
+                "Components are classified as persistent or very persistent, with poor biodegradability": 0,
+                "Components show limited biodegradability or potential environmental persistence": 1,
+                "Biodegradability data are incomplete or indicate intermediate biodegradability": 2,
+                "Components show good biodegradability, with no evidence of significant persistence": 4,
+                "All components are readily biodegradable, with no evidence of environmental persistence": 5
+              }
+            },
+            {
+              "type": "numeric",
+              "question": "3) Fraction of the diluent derived from renewable feedstocks (%)",
+              "value_min": 0,
+              "value_max": 100,
+              "default_value": 50,
+              "step": 1,
+              "scoring_mode": "stepwise",
+              "score_ranges": [
+                {
+                  "min": 0,
+                  "max": 5,
+                  "score": 0
+                },
+                {
+                  "min": 5,
+                  "max": 20,
+                  "score": 1
+                },
+                {
+                  "min": 20,
+                  "max": 40,
+                  "score": 2
+                },
+                {
+                  "min": 40,
+                  "max": 60,
+                  "score": 3
+                },
+                {
+                  "min": 60,
+                  "max": 80,
+                  "score": 4
+                },
+                {
+                  "min": 80,
+                  "max": 100,
+                  "score": 5
+                }
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "numeric",
+              "question": "4) Mass-based waste generation during diluent preparation (E-factor)",
+              "value_min": 0,
+              "value_max": 100,
+              "default_value": 0.3,
+              "step": 0.01,
+              "scoring_mode": "stepwise",
+              "score_ranges": [
+                {
+                  "min": 0,
+                  "max": 0.1,
+                  "score": 5
+                },
+                {
+                  "min": 0.1,
+                  "max": 0.2,
+                  "score": 4
+                },
+                {
+                  "min": 0.2,
+                  "max": 0.4,
+                  "score": 3
+                },
+                {
+                  "min": 0.4,
+                  "max": 0.6,
+                  "score": 2
+                },
+                {
+                  "min": 0.6,
+                  "max": 1,
+                  "score": 1
+                },
+                {
+                  "min": 1,
+                  "max": 100,
+                  "score": 0
+                }
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "mcq",
+              "question": "5) Reusability of the organic phase after extraction",
+              "answers": {
+                "The organic phase cannot be reused and requires disposal after a single extraction cycle": 0,
+                "Reuse is possible only after extensive regeneration or treatment": 1,
+                "Reuse requires significant treatment and/or replenishment of several components": 2,
+                "Reuse is possible after moderate treatment or partial replenishment": 3,
+                "Reuse requires only minor treatment or limited replenishment": 4,
+                "The organic phase can be directly reused without significant treatment or loss of performance": 5
+              }
+            },
+            {
+              "type": "gate",
+              "question": "6) Do you need to satisfy the CHON principle?",
+              "sub_question": "6a) Is the CHON principle satisfied?",
+              "answers": {
+                "No": 0,
+                "Yes": 5
+              }
+            }
+          ]
+        }
+      },
+      "Aqueous phase": {
+        "categories": {
+          "①Aqueous phase preparation": [
+            {
+              "type": "mcq",
+              "question": "1) Number of steps required for aqueous phase preparation (mixing, heating, cooling, filtration, drying, solvent removal and other required treatments. Simple weighing and transfer operations should not be counted separately)",
+              "answers": {
+                "More than 4 steps": 0,
+                "4 steps": 1,
+                "3 steps": 2,
+                "2 steps": 4,
+                "1 step": 5
+              }
+            },
+            {
+              "type": "numeric",
+              "question": "2) Time required for aqueous phase preparation (minutes)",
+              "value_min": 1,
+              "value_max": 1000,
+              "default_value": 50,
+              "step": 1,
+              "scoring_mode": "log_linear",
+              "worst": 1000,
+              "target": 1,
+              "max_score": 5
+            },
+            {
+              "type": "mcq",
+              "question": "3) Severity of the conditions required for aqueous phase preparation",
+              "answers": {
+                "Requires intensive heating and/or demanding controlled conditions": 0,
+                "Requires moderate-to-high heating for prolonged periods": 1,
+                "Requires moderate heating for relatively short periods": 2,
+                "Requires mild heating for prolonged periods": 3,
+                "Requires mild heating for short periods": 4,
+                "Can be prepared at ambient temperature by simple mixing and dissolution": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "4) Reproducibility of aqueous phase preparation",
+              "answers": {
+                "Poor reproducibility; substantial batch-to-batch variations are observed": 0,
+                "Limited reproducibility; significant adjustments are required between batches": 1,
+                "Moderate reproducibility; minor adjustments are occasionally required": 3,
+                "Good reproducibility; consistent results are obtained with minimal adjustments": 4,
+                "Excellent reproducibility; consistent composition and properties are obtained through a straightforward preparation procedure": 5
+              }
+            }
+          ],
+          "②Ligand preparation": [
+            {
+              "type": "branch_gate",
+              "question": "How is the ligand obtained?",
+              "options": [
+                "Purchased commercially",
+                "Synthesized in the laboratory"
+              ],
+              "branches": {
+                "Purchased commercially": [
+                  {
+                    "type": "mcq",
+                    "question": "1) Purchase cost of the ligand at laboratory scale",
+                    "answers": {
+                      "Very high cost": 0,
+                      "High cost": 1,
+                      "Moderate cost": 3,
+                      "Low cost": 4,
+                      "Very low cost": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "2) Commercial availability of the ligand",
+                    "answers": {
+                      "Custom synthesis required; not routinely available": 0,
+                      "Available from a single specialized supplier": 2,
+                      "Available from multiple specialized suppliers": 4,
+                      "Widely available from multiple suppliers": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "3) Ligand solubility and need for a co-solvent",
+                    "answers": {
+                      "Poor solubility; co-solvent required": 0,
+                      "Limited solubility": 1,
+                      "Good solubility; co-solvent not required": 3,
+                      "Excellent solubility; co-solvent not required": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "4) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
+                    "value_min": 0.001,
+                    "value_max": 2,
+                    "default_value": 0.3,
+                    "step": 0.001,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        0.01,
+                        5
+                      ],
+                      [
+                        0.05,
+                        4
+                      ],
+                      [
+                        0.1,
+                        3
+                      ],
+                      [
+                        0.2,
+                        2
+                      ],
+                      [
+                        0.5,
+                        1
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "max_score": 5
+                  }
+                ],
+                "Synthesized in the laboratory": [
+                  {
+                    "type": "mcq",
+                    "question": "1) Number of synthetic steps required to obtain the ligand from commercially available starting materials",
+                    "answers": {
+                      "5 or more steps": 1,
+                      "4 steps": 2,
+                      "3 steps": 3,
+                      "2 steps": 4,
+                      "1 step": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "2) Overall isolated yield of ligand synthesis (%)",
+                    "value_min": 1,
+                    "value_max": 100,
+                    "default_value": 50,
+                    "step": 1,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        1,
+                        0
+                      ],
+                      [
+                        20,
+                        1
+                      ],
+                      [
+                        40,
+                        2
+                      ],
+                      [
+                        60,
+                        3
+                      ],
+                      [
+                        75,
+                        4
+                      ],
+                      [
+                        100,
+                        5
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "3) Purification requirements for the isolated ligand",
+                    "answers": {
+                      "Multiple or preparative purification steps": 1,
+                      "Column chromatography": 2,
+                      "Recrystallization or liquid-liquid extraction": 3,
+                      "Simple washing or filtration": 4,
+                      "No purification required": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "4) Purchase cost of the reagents at laboratory scale",
+                    "answers": {
+                      "Very high cost": 0,
+                      "High cost": 1,
+                      "Moderate cost": 3,
+                      "Low cost": 4,
+                      "Very low cost": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "5) Hazard classification of reagents used for ligand synthesis (CLP/GHS)",
+                    "answers": {
+                      "Presence of highly hazardous substances (e.g. CMR Category 1A/1B or acute toxicity Category 1–2)": 0,
+                      "Presence of substances with severe health or environmental hazards": 1,
+                      "Presence of harmful, corrosive or sensitising substances": 2,
+                      "Presence of mainly irritant, flammable or mildly hazardous substances": 4,
+                      "All reagents are unclassified or present only minor hazards": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "6) Time required for synthesis (hours)",
+                    "value_min": 1,
+                    "value_max": 1000,
+                    "default_value": 50,
+                    "step": 1,
+                    "scoring_mode": "log_linear",
+                    "worst": 1000,
+                    "target": 1,
+                    "max_score": 5
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "7) Ligand solubility and need for a co-solvent",
+                    "answers": {
+                      "Poor solubility; co-solvent required": 0,
+                      "Limited solubility": 1,
+                      "Good solubility; co-solvent not required": 3,
+                      "Excellent solubility; co-solvent not required": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "8) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
+                    "value_min": 0.001,
+                    "value_max": 2,
+                    "default_value": 0.3,
+                    "step": 0.001,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        0.01,
+                        5
+                      ],
+                      [
+                        0.05,
+                        4
+                      ],
+                      [
+                        0.1,
+                        3
+                      ],
+                      [
+                        0.2,
+                        2
+                      ],
+                      [
+                        0.5,
+                        1
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "max_score": 5
+                  }
+                ]
+              }
+            }
+          ],
+          "③Extraction performance": [
+            {
+              "type": "numeric",
+              "question": "1) Target element retention in the aqueous phase under process conditions (%)",
+              "value_min": 0,
+              "value_max": 100,
+              "default_value": 75,
+              "step": 1,
+              "scoring_mode": "logarithmic",
+              "score_points": [
+                [
+                  0.1,
+                  0
+                ],
+                [
+                  20,
+                  1
+                ],
+                [
+                  40,
+                  2
+                ],
+                [
+                  60,
+                  3
+                ],
+                [
+                  75,
+                  4
+                ],
+                [
+                  90,
+                  5
+                ]
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "numeric",
+              "question": "2) Main interferent retention in the aqueous phase under process conditions (%)",
+              "value_min": 0,
+              "value_max": 100,
+              "default_value": 25,
+              "step": 1,
+              "scoring_mode": "logarithmic",
+              "score_points": [
+                [
+                  0.1,
+                  5
+                ],
+                [
+                  10,
+                  4
+                ],
+                [
+                  25,
+                  3
+                ],
+                [
+                  40,
+                  2
+                ],
+                [
+                  60,
+                  1
+                ],
+                [
+                  100,
+                  0
+                ]
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "numeric",
+              "question": "3) Separation between the target element and the main interferent (SF) under process conditions",
+              "value_min": 0.1,
+              "value_max": 5000,
+              "default_value": 10,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 1,
+              "target": 1000
+            },
+            {
+              "type": "numeric",
+              "question": "4) Time required to reach extraction equilibrium (minutes)",
+              "value_min": 0.1,
+              "value_max": 300,
+              "default_value": 10,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 300,
+              "target": 1
+            },
+            {
+              "type": "mcq",
+              "question": "5) Influence of temperature on extraction and separation performance",
+              "answers": {
+                "Strong negative effects on extraction efficiency and/or separation performance": 0,
+                "Significant negative effects on extraction efficiency and/or separation performance": 1,
+                "Moderate negative effects on extraction efficiency and/or separation performance": 2,
+                "Limited negative effects on extraction efficiency and/or separation performance": 3,
+                "Negligible effects on extraction efficiency and separation performance": 4,
+                "No negative effects or improved extraction and/or separation performance at process temperature": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "6) Dependence of extraction performance on aqueous-phase acidity",
+              "answers": {
+                "Extraction performance is strongly affected by acidity, with a very narrow optimal acidity range": 0,
+                "Extraction performance is significantly affected by acidity, requiring strict control of acid concentration": 1,
+                "Extraction performance varies considerably with acidity, requiring adjustments to operating conditions": 2,
+                "Extraction performance is moderately affected by acidity, but remains acceptable over a relatively broad range": 3,
+                "Extraction performance is only slightly affected by acidity": 4,
+                "Extraction performance remains essentially unchanged over the relevant acidity range": 5
+              }
+            }
+          ],
+          "④Stability": [
+            {
+              "type": "mcq",
+              "question": "1) Impact of ligand protonation on extraction performance",
+              "answers": {
+                "Extensive protonation of coordinating sites, strongly impairing metal complexation": 0,
+                "Significant protonation, substantially reducing the availability of coordinating sites": 1,
+                "Moderate protonation, with a noticeable but manageable impact on metal complexation": 2,
+                "Limited protonation, with only minor effects on metal complexation": 4,
+                "Negligible protonation or no detectable impact on metal complexation": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "2) Hydrolytic stability under operating acidity conditions",
+              "answers": {
+                "Extensive hydrolytic degradation": 0,
+                "Significant hydrolytic degradation": 1,
+                "Moderate hydrolytic degradation": 2,
+                "Minor hydrolytic degradation": 4,
+                "No detectable hydrolytic degradation": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "3) Physical stability of the aqueous phase during storage",
+              "answers": {
+                "Rapid precipitation, crystallization or phase separation, making the system unusable": 0,
+                "Significant physical changes occurring within a few days, compromising its use": 1,
+                "Moderate physical changes during storage, requiring adjustments before use": 2,
+                "Minor physical changes after prolonged storage, without significantly affecting usability": 4,
+                "No detectable physical changes during prolonged storage": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "4) Precipitation of the hydrophilic ligand during operation",
+              "description": "Evaluate the tendency of the hydrophilic ligand to precipitate from the aqueous phase under process conditions and the resulting impact on extraction performance.",
+              "answers": {
+                "Extensive precipitation, significantly reducing ligand availability and extraction performance": 0,
+                "Significant precipitation, potentially affecting ligand availability and extraction performance": 1,
+                "Limited precipitation, with minor effects on extraction performance": 3,
+                "No precipitation under the intended operating conditions": 5
+              }
+            },
+            {
+              "type": "gate",
+              "question": "5) Is resistance to irradiation required?",
+              "sub_question": [
+                {
+                  "type": "numeric",
+                  "question": "5a) Absorbed dose at which target element extraction efficiency shows a 5% variation",
+                  "value_min": 1,
+                  "value_max": 1000,
+                  "default_value": 100,
+                  "step": 1,
+                  "scoring_mode": "logarithmic",
+                  "score_points": [
+                    [
+                      1,
+                      0
+                    ],
+                    [
+                      10,
+                      1
+                    ],
+                    [
+                      25,
+                      2
+                    ],
+                    [
+                      50,
+                      3
+                    ],
+                    [
+                      75,
+                      4
+                    ],
+                    [
+                      100,
+                      5
+                    ]
+                  ],
+                  "max_score": 5
+                },
+                {
+                  "type": "numeric",
+                  "question": "5b) Absorbed dose at which the separation factor (SF) shows a 10% variation",
+                  "value_min": 1,
+                  "value_max": 1000,
+                  "default_value": 100,
+                  "step": 1,
+                  "scoring_mode": "log_linear",
+                  "max_score": 5,
+                  "worst": 1,
+                  "target": 100
+                }
+              ]
+            }
+          ],
+          "⑤Sustainability": [
+            {
+              "type": "mcq",
+              "question": "1) Hazard classification of chemicals used in aqueous phase preparation (CLP/GHS)",
+              "answers": {
+                "Presence of highly hazardous substances (e.g. CMR Cat. 1, acute toxicity Cat. 1–2)": 0,
+                "Presence of substances with severe health or environmental hazards": 1,
+                "Presence of harmful, corrosive or sensitising substances": 2,
+                "Presence of mainly irritant or mildly hazardous substances": 4,
+                "All components are unclassified or present only minor hazards": 5
+              }
+            },
+            {
+              "type": "numeric",
+              "question": "2) Mass-based waste generation during aqueous phase preparation (E-factor)",
+              "value_min": 0,
+              "value_max": 100,
+              "default_value": 0.3,
+              "step": 0.01,
+              "scoring_mode": "stepwise",
+              "score_ranges": [
+                {
+                  "min": 0,
+                  "max": 0.1,
+                  "score": 5
+                },
+                {
+                  "min": 0.1,
+                  "max": 0.2,
+                  "score": 4
+                },
+                {
+                  "min": 0.2,
+                  "max": 0.4,
+                  "score": 3
+                },
+                {
+                  "min": 0.4,
+                  "max": 0.6,
+                  "score": 2
+                },
+                {
+                  "min": 0.6,
+                  "max": 1,
+                  "score": 1
+                },
+                {
+                  "min": 1,
+                  "max": 100,
+                  "score": 0
+                }
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "mcq",
+              "question": "3) Environmental persistence and biodegradability of aqueous phase components",
+              "answers": {
+                "Components are classified as persistent or very persistent, with poor biodegradability": 0,
+                "Components show limited biodegradability or potential environmental persistence": 1,
+                "Components show intermediate biodegradability": 2,
+                "Components show good biodegradability, with no evidence of significant persistence": 4,
+                "All components are readily biodegradable, with no evidence of environmental persistence": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "4)Requirements for final aqueous waste treatment",
+              "answers": {
+                "Requires complex treatment involving multiple operations and/or specialized technologies": 0,
+                "Requires extensive chemical treatment and several processing steps": 1,
+                "Requires significant treatment involving multiple operations": 2,
+                "Requires moderate treatment before final disposal": 3,
+                "Requires only minor treatment before final disposal": 4,
+                "Can be managed through conventional wastewater treatment without additional specific treatment": 5
+              }
+            },
+            {
+              "type": "gate",
+              "question": "5) Do you need to satisfy the CHON principle?",
+              "sub_question": "5a) Is the CHON principle satisfied?",
+              "answers": {
+                "No": 0,
+                "Yes": 5
+              }
+            }
+          ]
+        }
+      },
+      "Organic + Aqueous phase": {
+        "categories": {
+          "①Diluent preparation": [
+            {
+              "type": "mcq",
+              "question": "1) Number of steps required (mixing, heating, cooling, filtration, drying, solvent removal and other required treatments. Simple weighing and transfer operations should not be counted separately)",
+              "answers": {
+                "more than 4 steps": 0,
+                "3-4": 2,
+                "1-2": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "2) Severity of the conditions required for organic phase preparation",
+              "answers": {
+                "Requires intensive heating and/or demanding conditions (e.g. high vacuum, inert atmosphere or specialized equipment)": 0,
+                "Requires moderate-to-high heating for prolonged periods and/or additional controlled conditions (e.g. vacuum or inert atmosphere)": 1,
+                "Requires moderate heating for relatively short periods, possibly combined with additional controlled conditions": 2,
+                "Requires mild heating for prolonged periods, without additional controlled conditions": 3,
+                "Requires mild heating for short periods, without additional controlled conditions": 4,
+                "Can be prepared at ambient temperature by simple mixing, without additional treatments": 5
+              }
+            },
+            {
+              "type": "numeric",
+              "question": "3) Time required for the preparation (minutes)",
+              "value_min": 0.1,
+              "value_max": 1000,
+              "default_value": 5,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 120,
+              "target": 5
+            },
+            {
+              "type": "mcq",
+              "question": "4) Reproducibility of organic phase preparation",
+              "answers": {
+                "Preparation is highly sensitive to small variations in operating conditions, resulting in inconsistent properties": 0,
+                "Significant batch-to-batch variability is expected, requiring frequent adjustments": 1,
+                "Good reproducibility is achievable under controlled preparation conditions": 3,
+                "Preparation is straightforward and consistently produces the same organic phase properties": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "5) Volatility of the diluent components",
+              "answers": {
+                "High volatility, resulting in significant evaporative losses and potential operator exposure": 0,
+                "Moderate volatility, requiring specific measures to control evaporative losses": 1,
+                "Low volatility, with limited evaporative losses under process conditions": 3,
+                "Negligible volatility under process conditions": 5
+              }
+            }
+          ],
+          "②Hydrophobic ligand preparation": [
+            {
+              "type": "branch_gate",
+              "question": "How is the ligand obtained?",
+              "options": [
+                "Purchased commercially",
+                "Synthesized in the laboratory"
+              ],
+              "branches": {
+                "Purchased commercially": [
+                  {
+                    "type": "mcq",
+                    "question": "1) Purchase cost of the ligand at laboratory scale",
+                    "answers": {
+                      "Very high cost": 0,
+                      "High cost": 1,
+                      "Moderate cost": 3,
+                      "Low cost": 4,
+                      "Very low cost": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "2) Commercial availability of the ligand",
+                    "answers": {
+                      "Custom synthesis required; not routinely available": 0,
+                      "Available from a single specialized supplier": 2,
+                      "Available from multiple specialized suppliers": 4,
+                      "Widely available from multiple suppliers": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "3) Ligand solubility and need for a co-solvent",
+                    "answers": {
+                      "Poor solubility; co-solvent required": 0,
+                      "Limited solubility": 1,
+                      "Good solubility; co-solvent not required": 3,
+                      "Excellent solubility; co-solvent not required": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "4) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
+                    "value_min": 0.001,
+                    "value_max": 2,
+                    "default_value": 0.3,
+                    "step": 0.001,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        0.05,
+                        5
+                      ],
+                      [
+                        0.1,
+                        4
+                      ],
+                      [
+                        0.2,
+                        3
+                      ],
+                      [
+                        0.5,
+                        2
+                      ],
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "max_score": 5
+                  }
+                ],
+                "Synthesized in the laboratory": [
+                  {
+                    "type": "mcq",
+                    "question": "1) Number of synthetic steps required to obtain the ligand from commercially available starting materials",
+                    "answers": {
+                      "5 or more steps": 1,
+                      "4 steps": 2,
+                      "3 steps": 3,
+                      "2 steps": 4,
+                      "1 step": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "2) Overall isolated yield of ligand synthesis (%)",
+                    "value_min": 1,
+                    "value_max": 100,
+                    "default_value": 50,
+                    "step": 1,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        1,
+                        0
+                      ],
+                      [
+                        20,
+                        1
+                      ],
+                      [
+                        40,
+                        2
+                      ],
+                      [
+                        60,
+                        3
+                      ],
+                      [
+                        75,
+                        4
+                      ],
+                      [
+                        100,
+                        5
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "3) Purification requirements for the isolated ligand",
+                    "answers": {
+                      "Multiple or preparative purification steps": 1,
+                      "Column chromatography": 2,
+                      "Recrystallization or liquid-liquid extraction": 3,
+                      "Simple washing or filtration": 4,
+                      "No purification required": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "4) Purchase cost of the reagents at laboratory scale",
+                    "answers": {
+                      "Very high cost": 0,
+                      "High cost": 1,
+                      "Moderate cost": 3,
+                      "Low cost": 4,
+                      "Very low cost": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "5) Hazard classification of reagents used for ligand synthesis (CLP/GHS)",
+                    "answers": {
+                      "Presence of highly hazardous substances (e.g. CMR Category 1A/1B or acute toxicity Category 1–2)": 0,
+                      "Presence of substances with severe health or environmental hazards": 1,
+                      "Presence of harmful, corrosive or sensitising substances": 2,
+                      "Presence of mainly irritant, flammable or mildly hazardous substances": 4,
+                      "All reagents are unclassified or present only minor hazards": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "6) Time required for synthesis (hours)",
+                    "value_min": 1,
+                    "value_max": 1000,
+                    "default_value": 50,
+                    "step": 1,
+                    "scoring_mode": "log_linear",
+                    "worst": 1000,
+                    "target": 1,
+                    "max_score": 5
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "7) Ligand solubility and need for a co-solvent",
+                    "answers": {
+                      "Poor solubility; co-solvent required": 0,
+                      "Limited solubility": 1,
+                      "Good solubility; co-solvent not required": 3,
+                      "Excellent solubility; co-solvent not required": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "8) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
+                    "value_min": 0.001,
+                    "value_max": 2,
+                    "default_value": 0.3,
+                    "step": 0.001,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        0.05,
+                        5
+                      ],
+                      [
+                        0.1,
+                        4
+                      ],
+                      [
+                        0.2,
+                        3
+                      ],
+                      [
+                        0.5,
+                        2
+                      ],
+                      [
+                        1,
+                        1
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "max_score": 5
+                  }
+                ]
+              }
+            }
+          ],
+          "③Aqueous phase preparation": [
+            {
+              "type": "mcq",
+              "question": "1) Number of steps required for aqueous phase preparation (mixing, heating, cooling, filtration, drying, solvent removal and other required treatments. Simple weighing and transfer operations should not be counted separately)",
+              "answers": {
+                "More than 4 steps": 0,
+                "4 steps": 1,
+                "3 steps": 2,
+                "2 steps": 4,
+                "1 step": 5
+              }
+            },
+            {
+              "type": "numeric",
+              "question": "2) Time required for aqueous phase preparation (minutes)",
+              "value_min": 1,
+              "value_max": 1000,
+              "default_value": 50,
+              "step": 1,
+              "scoring_mode": "log_linear",
+              "worst": 1000,
+              "target": 1,
+              "max_score": 5
+            },
+            {
+              "type": "mcq",
+              "question": "3) Severity of the conditions required for aqueous phase preparation",
+              "answers": {
+                "Requires intensive heating and/or demanding controlled conditions": 0,
+                "Requires moderate-to-high heating for prolonged periods": 1,
+                "Requires moderate heating for relatively short periods": 2,
+                "Requires mild heating for prolonged periods": 3,
+                "Requires mild heating for short periods": 4,
+                "Can be prepared at ambient temperature by simple mixing and dissolution": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "4) Reproducibility of aqueous phase preparation",
+              "answers": {
+                "Poor reproducibility; substantial batch-to-batch variations are observed": 0,
+                "Limited reproducibility; significant adjustments are required between batches": 1,
+                "Moderate reproducibility; minor adjustments are occasionally required": 3,
+                "Good reproducibility; consistent results are obtained with minimal adjustments": 4,
+                "Excellent reproducibility; consistent composition and properties are obtained through a straightforward preparation procedure": 5
+              }
+            }
+          ],
+          "④Hydrophilic ligand preparation": [
+            {
+              "type": "branch_gate",
+              "question": "How is the ligand obtained?",
+              "options": [
+                "Purchased commercially",
+                "Synthesized in the laboratory"
+              ],
+              "branches": {
+                "Purchased commercially": [
+                  {
+                    "type": "mcq",
+                    "question": "1) Purchase cost of the ligand at laboratory scale",
+                    "answers": {
+                      "Very high cost": 0,
+                      "High cost": 1,
+                      "Moderate cost": 3,
+                      "Low cost": 4,
+                      "Very low cost": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "2) Commercial availability of the ligand",
+                    "answers": {
+                      "Custom synthesis required; not routinely available": 0,
+                      "Available from a single specialized supplier": 2,
+                      "Available from multiple specialized suppliers": 4,
+                      "Widely available from multiple suppliers": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "3) Ligand solubility and need for a co-solvent",
+                    "answers": {
+                      "Poor solubility; co-solvent required": 0,
+                      "Limited solubility": 1,
+                      "Good solubility; co-solvent not required": 3,
+                      "Excellent solubility; co-solvent not required": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "4) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
+                    "value_min": 0.001,
+                    "value_max": 2,
+                    "default_value": 0.3,
+                    "step": 0.001,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        0.01,
+                        5
+                      ],
+                      [
+                        0.05,
+                        4
+                      ],
+                      [
+                        0.1,
+                        3
+                      ],
+                      [
+                        0.2,
+                        2
+                      ],
+                      [
+                        0.5,
+                        1
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "max_score": 5
+                  }
+                ],
+                "Synthesized in the laboratory": [
+                  {
+                    "type": "mcq",
+                    "question": "1) Number of synthetic steps required to obtain the ligand from commercially available starting materials",
+                    "answers": {
+                      "5 or more steps": 1,
+                      "4 steps": 2,
+                      "3 steps": 3,
+                      "2 steps": 4,
+                      "1 step": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "2) Overall isolated yield of ligand synthesis (%)",
+                    "value_min": 1,
+                    "value_max": 100,
+                    "default_value": 50,
+                    "step": 1,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        1,
+                        0
+                      ],
+                      [
+                        20,
+                        1
+                      ],
+                      [
+                        40,
+                        2
+                      ],
+                      [
+                        60,
+                        3
+                      ],
+                      [
+                        75,
+                        4
+                      ],
+                      [
+                        100,
+                        5
+                      ]
+                    ]
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "3) Purification requirements for the isolated ligand",
+                    "answers": {
+                      "Multiple or preparative purification steps": 1,
+                      "Column chromatography": 2,
+                      "Recrystallization or liquid-liquid extraction": 3,
+                      "Simple washing or filtration": 4,
+                      "No purification required": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "4) Purchase cost of the reagents at laboratory scale",
+                    "answers": {
+                      "Very high cost": 0,
+                      "High cost": 1,
+                      "Moderate cost": 3,
+                      "Low cost": 4,
+                      "Very low cost": 5
+                    }
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "5) Hazard classification of reagents used for ligand synthesis (CLP/GHS)",
+                    "answers": {
+                      "Presence of highly hazardous substances (e.g. CMR Category 1A/1B or acute toxicity Category 1–2)": 0,
+                      "Presence of substances with severe health or environmental hazards": 1,
+                      "Presence of harmful, corrosive or sensitising substances": 2,
+                      "Presence of mainly irritant, flammable or mildly hazardous substances": 4,
+                      "All reagents are unclassified or present only minor hazards": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "6) Time required for synthesis (hours)",
+                    "value_min": 1,
+                    "value_max": 1000,
+                    "default_value": 50,
+                    "step": 1,
+                    "scoring_mode": "log_linear",
+                    "worst": 1000,
+                    "target": 1,
+                    "max_score": 5
+                  },
+                  {
+                    "type": "mcq",
+                    "question": "7) Ligand solubility and need for a co-solvent",
+                    "answers": {
+                      "Poor solubility; co-solvent required": 0,
+                      "Limited solubility": 1,
+                      "Good solubility; co-solvent not required": 3,
+                      "Excellent solubility; co-solvent not required": 5
+                    }
+                  },
+                  {
+                    "type": "numeric",
+                    "question": "8) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
+                    "value_min": 0.001,
+                    "value_max": 2,
+                    "default_value": 0.3,
+                    "step": 0.001,
+                    "scoring_mode": "logarithmic",
+                    "score_points": [
+                      [
+                        0.01,
+                        5
+                      ],
+                      [
+                        0.05,
+                        4
+                      ],
+                      [
+                        0.1,
+                        3
+                      ],
+                      [
+                        0.2,
+                        2
+                      ],
+                      [
+                        0.5,
+                        1
+                      ],
+                      [
+                        2,
+                        0
+                      ]
+                    ],
+                    "max_score": 5
+                  }
+                ]
+              }
+            }
+          ],
+          "⑤Overall extraction efficiency": [
+            {
+              "type": "numeric",
+              "question": "1) Percentage of the target element in the required phase at process conditions (%)",
+              "value_min": 1,
+              "value_max": 100,
+              "default_value": 90,
+              "step": 1,
+              "scoring_mode": "logarithmic",
+              "score_points": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  50,
+                  1
+                ],
+                [
+                  75,
+                  2
+                ],
+                [
+                  90,
+                  3
+                ],
+                [
+                  95,
+                  3.5
+                ],
+                [
+                  97,
+                  4
+                ],
+                [
+                  99.5,
+                  5
+                ]
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "numeric",
+              "question": "2) Time required to reach extraction equilibrium (minutes)",
+              "value_min": 0.1,
+              "value_max": 300,
+              "default_value": 10,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 300,
+              "target": 1
+            },
+            {
+              "type": "numeric",
+              "question": "3) Viscosity at process temperature (mPa·s)",
+              "value_min": 0.1,
+              "value_max": 1000,
+              "default_value": 5,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 100,
+              "target": 1
+            },
+            {
+              "type": "mcq",
+              "question": "4) Dependence of extraction performance on aqueous-phase pH",
+              "answers": {
+                "Extraction performance is strongly affected by pH, with a narrow optimal pH range": 0,
+                "Extraction performance is significantly affected by pH, requiring strict pH control": 1,
+                "Extraction performance varies with pH, requiring some adjustment of operating conditions": 2,
+                "Extraction performance is moderately affected by pH, but remains acceptable over a relatively broad range": 3,
+                "Extraction performance is only slightly affected by pH": 4,
+                "Extraction performance remains essentially unchanged over the relevant pH range": 5
+              }
+            },
+            {
+              "type": "numeric",
+              "question": "5) Separation between the target element and the main interferent (SF) under process conditions",
+              "value_min": 0.1,
+              "value_max": 5000,
+              "default_value": 10,
+              "step": 0.1,
+              "scoring_mode": "log_linear",
+              "max_score": 5,
+              "worst": 1,
+              "target": 1000
+            }
+          ],
+          "⑥Stability of the system": [
+            {
+              "type": "mcq",
+              "question": "1) Phase disengagement and phase stability after contact with the aqueous phase",
+              "answers": {
+                "Persistent emulsion formation, incomplete phase separation, or third-phase formation": 0,
+                "Slow phase separation or significant interfacial accumulation, without persistent emulsions": 1,
+                "Complete phase separation with moderate disengagement time and no persistent emulsions": 3,
+                "Rapid and complete phase separation, with a clear interface and no emulsion or third-phase formation": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "2) Organic phase components transferred to the aqueous phase",
+              "description": "Evaluate the loss of organic phase components to the aqueous phase during contact, considering its potential impact on solvent composition and extraction performance.",
+              "answers": {
+                "Extensive transfer, resulting in significant changes in organic phase composition and extraction performance": 0,
+                "Significant transfer, potentially affecting solvent composition and extraction performance": 1,
+                "Limited transfer, with negligible impact on extraction performance": 3,
+                "Negligible transfer under the intended operating conditions": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "3) Formation of hydrophilic degradation products during operation",
+              "answers": {
+                "Extensive formation, significantly affecting extraction performance or phase behaviour": 0,
+                "Moderate formation, with detectable effects on system performance": 2,
+                "Limited formation, with no significant effects on system performance": 4,
+                "Negligible or no detectable formation": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "4) Chemical stability of the extraction system after contact under process conditions",
+              "answers": {
+                "Significant chemical degradation, causing a substantial decrease in extraction performance": 0,
+                "Moderate chemical degradation, causing a detectable decrease in extraction performance": 2,
+                "Minor chemical degradation, with no significant impact on extraction performance": 4,
+                "No detectable chemical degradation or decrease in extraction performance": 5
+              }
+            },
+            {
+              "type": "gate",
+              "question": "5) Is resistance to high radiation doses required?",
+              "sub_question": {
+                "type": "numeric",
+                "question": "Absorbed dose at which extraction of the target element in the required phase decreases by 5% (kGy)",
+                "value_min": 1,
+                "value_max": 1000,
+                "default_value": 100,
+                "step": 1,
+                "scoring_mode": "log_linear",
+                "max_score": 5,
+                "worst": 1,
+                "target": 500
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "6) Precipitation of the hydrophilic ligand during operation",
+              "description": "Evaluate the tendency of the hydrophilic ligand to precipitate from the aqueous phase under process conditions and the resulting impact on extraction performance.",
+              "answers": {
+                "Extensive precipitation, significantly reducing ligand availability and extraction performance": 0,
+                "Significant precipitation, potentially affecting ligand availability and extraction performance": 1,
+                "Limited precipitation, with minor effects on extraction performance": 3,
+                "No precipitation under the intended operating conditions": 5
+              }
+            }
+          ],
+          "⑦Sustainability": [
+            {
+              "type": "mcq",
+              "question": "1) Hazard profile of the organic and aqueous phase components (based on CLP hazard classifications)",
+              "answers": {
+                "At least one component is classified as CMR category 1A/1B, Acute Toxicity category 1-2 or Aquatic Acute 1 / Chronic 1": 0,
+                "At least one component is classified as CMR category 2 or Aquatic Chronic 2": 1,
+                "Components are classified only for other, lower-severity health or environmental hazards": 3,
+                "None of the components is classified as hazardous under CLP": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "2) Environmental persistence and biodegradability of organic and aqueous phase components",
+              "answers": {
+                "Components are classified as persistent or very persistent, with poor biodegradability": 0,
+                "Components show limited biodegradability or potential environmental persistence": 1,
+                "Biodegradability data are incomplete or indicate intermediate biodegradability": 2,
+                "Components show good biodegradability, with no evidence of significant persistence": 4,
+                "All components are readily biodegradable, with no evidence of environmental persistence": 5
+              }
+            },
+            {
+              "type": "numeric",
+              "question": "3) Fraction of the total non-water chemical components derived from renewable feedstocks (%)",
+              "value_min": 0,
+              "value_max": 100,
+              "default_value": 50,
+              "step": 1,
+              "scoring_mode": "stepwise",
+              "score_ranges": [
+                {
+                  "min": 0,
+                  "max": 5,
+                  "score": 0
+                },
+                {
+                  "min": 5,
+                  "max": 20,
+                  "score": 1
+                },
+                {
+                  "min": 20,
+                  "max": 40,
+                  "score": 2
+                },
+                {
+                  "min": 40,
+                  "max": 60,
+                  "score": 3
+                },
+                {
+                  "min": 60,
+                  "max": 80,
+                  "score": 4
+                },
+                {
+                  "min": 80,
+                  "max": 100,
+                  "score": 5
+                }
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "numeric",
+              "question": "4) Mass-based waste generation during preparation of the biphasic extraction system (E-factor)",
+              "value_min": 0,
+              "value_max": 100,
+              "default_value": 0.3,
+              "step": 0.01,
+              "scoring_mode": "stepwise",
+              "score_ranges": [
+                {
+                  "min": 0,
+                  "max": 0.1,
+                  "score": 5
+                },
+                {
+                  "min": 0.1,
+                  "max": 0.2,
+                  "score": 4
+                },
+                {
+                  "min": 0.2,
+                  "max": 0.4,
+                  "score": 3
+                },
+                {
+                  "min": 0.4,
+                  "max": 0.6,
+                  "score": 2
+                },
+                {
+                  "min": 0.6,
+                  "max": 1,
+                  "score": 1
+                },
+                {
+                  "min": 1,
+                  "max": 100,
+                  "score": 0
+                }
+              ],
+              "max_score": 5
+            },
+            {
+              "type": "mcq",
+              "question": "5) Reusability of the organic phase after extraction",
+              "answers": {
+                "The organic phase cannot be reused and requires disposal after a single extraction cycle": 0,
+                "Reuse is possible only after extensive regeneration or treatment": 1,
+                "Reuse requires significant treatment and/or replenishment of several components": 2,
+                "Reuse is possible after moderate treatment or partial replenishment": 3,
+                "Reuse requires only minor treatment or limited replenishment": 4,
+                "The organic phase can be directly reused without significant treatment or loss of performance": 5
+              }
+            },
+            {
+              "type": "mcq",
+              "question": "6) Hazard of the aqueous phase preparation medium",
+              "answers": {
+                "Concentrated acid": 0,
+                "Moderately concentrated acid": 2,
+                "Diluted acid": 4,
+                "Water only": 5
+              }
+            },
+            {
+              "type": "gate",
+              "question": "7) Do you need to satisfy the CHON principle?",
+              "sub_question": "7a) Is the CHON principle satisfied?",
+              "answers": {
+                "No": 0,
+                "Yes": 5
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}
