@@ -71,6 +71,27 @@ def get_numeric_score(value, question):
     value = float(value)
     mode = question.get("scoring_mode", "logarithmic")
 
+    if mode == "log_linear":
+        # Desirability-type score: linear in ln(value) between
+        # "worst" (0 points) and "target" (max_score points).
+        # Values beyond either reference are clipped.
+        worst = float(question["worst"])
+        target = float(question["target"])
+        max_score = float(question.get("max_score", 5))
+
+        if worst <= 0 or target <= 0 or worst == target:
+            raise ValueError(
+                "worst and target must be positive and different."
+            )
+
+        if value <= 0:
+            # ln(0) = -inf: best if lower is better, else worst.
+            return max_score if target < worst else 0.0
+
+        fraction = np.log(value / worst) / np.log(target / worst)
+
+        return float(max_score * np.clip(fraction, 0.0, 1.0)) + 0.0
+
     if mode == "logarithmic":
         points = question.get("score_points")
 
@@ -78,6 +99,10 @@ def get_numeric_score(value, question):
             raise ValueError(
                 "At least two score_points are required."
             )
+
+        if value <= 0:
+            # log10(0) is undefined: use the first anchor point.
+            return float(points[0][1])
 
         x_values = [float(p[0]) for p in points]
         y_values = [float(p[1]) for p in points]
@@ -156,6 +181,9 @@ def get_numeric_max_score(question):
         "scoring_mode",
         "logarithmic"
     )
+
+    if mode == "log_linear":
+        return 5.0
 
     if mode == "logarithmic":
         return max(
