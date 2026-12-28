@@ -71,26 +71,36 @@ def get_numeric_score(value, question):
     value = float(value)
     mode = question.get("scoring_mode", "logarithmic")
 
-    if mode == "log_linear":
-        # Desirability-type score: linear in ln(value) between
-        # "worst" (0 points) and "target" (max_score points).
-        # Values beyond either reference are clipped.
+    if mode in ("desirability", "log_linear"):
+        # One-sided desirability function (Derringer and Suich, 1980)
+        # applied to y = log10(value):
+        #     d = clip((y - y_worst) / (y_target - y_worst), 0, 1) ** r
+        #     score = max_score * d
+        # "worst" gives 0 points, "target" gives max_score points.
+        # r = 1 (default) is linear in log10(value).
         worst = float(question["worst"])
         target = float(question["target"])
         max_score = float(question.get("max_score", 5))
+        r = float(question.get("r", 1.0))
 
-        if worst <= 0 or target <= 0 or worst == target:
+        if worst <= 0 or target <= 0 or worst == target or r <= 0:
             raise ValueError(
-                "worst and target must be positive and different."
+                "worst and target must be positive and different, "
+                "and r must be positive."
             )
 
         if value <= 0:
-            # ln(0) = -inf: best if lower is better, else worst.
+            # log10(0) is undefined: best if lower is better.
             return max_score if target < worst else 0.0
 
-        fraction = np.log(value / worst) / np.log(target / worst)
+        fraction = (
+            (np.log10(value) - np.log10(worst))
+            / (np.log10(target) - np.log10(worst))
+        )
 
-        return float(max_score * np.clip(fraction, 0.0, 1.0)) + 0.0
+        d = float(np.clip(fraction, 0.0, 1.0)) ** r
+
+        return float(max_score * d) + 0.0
 
     if mode == "logarithmic":
         points = question.get("score_points")
@@ -182,7 +192,7 @@ def get_numeric_max_score(question):
         "logarithmic"
     )
 
-    if mode == "log_linear":
+    if mode in ("desirability", "log_linear"):
         return 5.0
 
     if mode == "logarithmic":
