@@ -428,7 +428,9 @@ for category, category_content in CATEGORIES.items():
             if value is not None:
 
                 try:
-
+                    st.write("DEBUG QUESTION:", q.get("question"))
+                    st.write("DEBUG MODE:", q.get("scoring_mode"))
+                    st.write("DEBUG CONFIG:", q)
                     score_value = get_numeric_score(
                         value, q
                     )
