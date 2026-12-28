@@ -113,7 +113,7 @@
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "max_score": 5,
                     "worst": 2,
                     "target": 0.01
@@ -138,33 +138,10 @@
                     "value_max": 100,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "logarithmic",
-                    "score_points": [
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        20,
-                        1
-                      ],
-                      [
-                        40,
-                        2
-                      ],
-                      [
-                        60,
-                        3
-                      ],
-                      [
-                        75,
-                        4
-                      ],
-                      [
-                        100,
-                        5
-                      ]
-                    ]
+                    "scoring_mode": "desirability",
+                    "lower": 1,
+                    "target":100,
+                    "exponent":1
                   },
                   {
                     "type": "mcq",
@@ -206,7 +183,7 @@
                     "value_max": 1000,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "worst": 1000,
                     "target": 1,
                     "max_score": 5
@@ -228,7 +205,7 @@
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "max_score": 5,
                     "worst": 2,
                     "target": 0.01
@@ -245,38 +222,11 @@
               "value_max": 100,
               "default_value": 90,
               "step": 1,
-              "scoring_mode": "logarithmic",
-              "score_points": [
-                [
-                  1,
-                  0
-                ],
-                [
-                  50,
-                  1
-                ],
-                [
-                  75,
-                  2
-                ],
-                [
-                  90,
-                  3
-                ],
-                [
-                  95,
-                  3.5
-                ],
-                [
-                  97,
-                  4
-                ],
-                [
-                  99.5,
-                  5
-                ]
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+              "max_score": 5,
+              "lower":1,
+              "target":100,
+              "exponent:1
             },
             {
               "type": "numeric",
@@ -297,7 +247,7 @@
               "value_max": 500,
               "default_value": 5,
               "step": 0.1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "max_score": 5,
               "worst": 500,
               "target": 0.5
@@ -310,33 +260,11 @@
               "value_max": 100,
               "default_value": 50,
               "step": 1,
-              "scoring_mode": "logarithmic",
-              "score_points": [
-                [
-                  1,
-                  0
-                ],
-                [
-                  10,
-                  1
-                ],
-                [
-                  30,
-                  2
-                ],
-                [
-                  50,
-                  3
-                ],
-                [
-                  75,
-                  4
-                ],
-                [
-                  95,
-                  5
-                ]
-              ]
+              "scoring_mode": "desiderability",
+              "max_score": 5,
+              "lower": 1,
+              "target": 100,
+              "exponent":2
             },
             {
               "type": "mcq",
@@ -360,7 +288,7 @@
                 "value_max": 1000,
                 "default_value": 5,
                 "step": 0.1,
-                "scoring_mode": "desirability",
+                "scoring_mode": "log_linear",
                 "max_score": 5,
                 "worst": 1,
                 "target": 1000
@@ -419,7 +347,7 @@
                 "value_max": 1000,
                 "default_value": 100,
                 "step": 1,
-                "scoring_mode": "desirability",
+                "scoring_mode": "log_linear",
                 "max_score": 5,
                 "worst": 10,
                 "target": 1000
@@ -435,7 +363,7 @@
                 "value_max": 1000,
                 "default_value": 100,
                 "step": 1,
-                "scoring_mode": "desirability",
+                "scoring_mode": "log_linear",
                 "max_score": 5,
                 "worst": 10,
                 "target": 1000
@@ -471,40 +399,11 @@
               "value_max": 100,
               "default_value": 50,
               "step": 1,
-              "scoring_mode": "stepwise",
-              "score_ranges": [
-                {
-                  "min": 0,
-                  "max": 5,
-                  "score": 0
-                },
-                {
-                  "min": 5,
-                  "max": 20,
-                  "score": 1
-                },
-                {
-                  "min": 20,
-                  "max": 40,
-                  "score": 2
-                },
-                {
-                  "min": 40,
-                  "max": 60,
-                  "score": 3
-                },
-                {
-                  "min": 60,
-                  "max": 80,
-                  "score": 4
-                },
-                {
-                  "min": 80,
-                  "max": 100,
-                  "score": 5
-                }
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+"lower": 0,
+"target": 100,
+"exponent": 1,
+"max_score": 5
             },
             {
               "type": "numeric",
@@ -513,40 +412,11 @@
               "value_max": 100,
               "default_value": 0.3,
               "step": 0.01,
-              "scoring_mode": "stepwise",
-              "score_ranges": [
-                {
-                  "min": 0,
-                  "max": 0.1,
-                  "score": 5
-                },
-                {
-                  "min": 0.1,
-                  "max": 0.2,
-                  "score": 4
-                },
-                {
-                  "min": 0.2,
-                  "max": 0.4,
-                  "score": 3
-                },
-                {
-                  "min": 0.4,
-                  "max": 0.6,
-                  "score": 2
-                },
-                {
-                  "min": 0.6,
-                  "max": 1,
-                  "score": 1
-                },
-                {
-                  "min": 1,
-                  "max": 100,
-                  "score": 0
-                }
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+"lower": 10,
+"target": 0,
+"exponent": 1,
+"max_score": 5
             },
             {
               "type": "mcq",
@@ -593,7 +463,7 @@
               "value_max": 1000,
               "default_value": 50,
               "step": 1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "worst": 1000,
               "target": 1,
               "max_score": 5
@@ -670,7 +540,7 @@
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "max_score": 5,
                     "worst": 2,
                     "target": 0.01
@@ -695,33 +565,11 @@
                     "value_max": 100,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "logarithmic",
-                    "score_points": [
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        20,
-                        1
-                      ],
-                      [
-                        40,
-                        2
-                      ],
-                      [
-                        60,
-                        3
-                      ],
-                      [
-                        75,
-                        4
-                      ],
-                      [
-                        100,
-                        5
-                      ]
-                    ]
+                    "scoring_mode": "desirability",
+"lower": 1,
+"target": 100,
+"exponent": 1,
+"max_score": 5
                   },
                   {
                     "type": "mcq",
@@ -763,7 +611,7 @@
                     "value_max": 1000,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "worst": 1000,
                     "target": 1,
                     "max_score": 5
@@ -785,7 +633,7 @@
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "max_score": 5,
                     "worst": 2,
                     "target": 0.01
@@ -802,70 +650,24 @@
               "value_max": 100,
               "default_value": 75,
               "step": 1,
-              "scoring_mode": "logarithmic",
-              "score_points": [
-                [
-                  0.1,
-                  0
-                ],
-                [
-                  20,
-                  1
-                ],
-                [
-                  40,
-                  2
-                ],
-                [
-                  60,
-                  3
-                ],
-                [
-                  75,
-                  4
-                ],
-                [
-                  90,
-                  5
-                ]
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+"lower": 1,
+"target": 100,
+"exponent": 2,
+"max_score": 5
             },
             {
               "type": "numeric",
-              "question": "2) Main interferent retention in the aqueous phase under process conditions (%)",
+              "question": "2) Main interferent retention in the organic phase under process conditions (%)",
               "value_min": 0,
               "value_max": 100,
               "default_value": 25,
               "step": 1,
-              "scoring_mode": "logarithmic",
-              "score_points": [
-                [
-                  0.1,
-                  5
-                ],
-                [
-                  10,
-                  4
-                ],
-                [
-                  25,
-                  3
-                ],
-                [
-                  40,
-                  2
-                ],
-                [
-                  60,
-                  1
-                ],
-                [
-                  100,
-                  0
-                ]
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+"lower": 0,
+"target": 100,
+"exponent": 2,
+"max_score": 5
             },
             {
               "type": "numeric",
@@ -874,7 +676,7 @@
               "value_max": 1000,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "max_score": 5,
               "worst": 1,
               "target": 1000
@@ -886,7 +688,7 @@
               "value_max": 300,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "max_score": 5,
               "worst": 300,
               "target": 1
@@ -972,34 +774,10 @@
                   "value_max": 1000,
                   "default_value": 100,
                   "step": 1,
-                  "scoring_mode": "logarithmic",
-                  "score_points": [
-                    [
-                      1,
-                      0
-                    ],
-                    [
-                      10,
-                      1
-                    ],
-                    [
-                      25,
-                      2
-                    ],
-                    [
-                      50,
-                      3
-                    ],
-                    [
-                      75,
-                      4
-                    ],
-                    [
-                      100,
-                      5
-                    ]
-                  ],
-                  "max_score": 5
+                  "scoring_mode": "log_linear",
+"worst": 1,
+"target": 100,
+"max_score": 5
                 },
                 {
                   "type": "numeric",
@@ -1008,10 +786,10 @@
                   "value_max": 300,
                   "default_value": 100,
                   "step": 1,
-                  "scoring_mode": "desirability",
+                  "scoring_mode": "log_linear",
                   "max_score": 5,
                   "worst": 1,
-                  "target": 300
+                  "target": 100
                 }
               ]
             }
@@ -1035,40 +813,11 @@
               "value_max": 100,
               "default_value": 0.3,
               "step": 0.01,
-              "scoring_mode": "stepwise",
-              "score_ranges": [
-                {
-                  "min": 0,
-                  "max": 0.1,
-                  "score": 5
-                },
-                {
-                  "min": 0.1,
-                  "max": 0.2,
-                  "score": 4
-                },
-                {
-                  "min": 0.2,
-                  "max": 0.4,
-                  "score": 3
-                },
-                {
-                  "min": 0.4,
-                  "max": 0.6,
-                  "score": 2
-                },
-                {
-                  "min": 0.6,
-                  "max": 1,
-                  "score": 1
-                },
-                {
-                  "min": 1,
-                  "max": 100,
-                  "score": 0
-                }
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+"lower": 10,
+"target": 0,
+"exponent": 1,
+"max_score": 5
             },
             {
               "type": "mcq",
@@ -1136,7 +885,7 @@
               "value_max": 1000,
               "default_value": 5,
               "step": 0.1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "max_score": 5,
               "worst": 1000,
               "target": 1
@@ -1210,7 +959,7 @@
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "max_score": 5,
                     "worst": 2,
                     "target": 0.01
@@ -1235,33 +984,11 @@
                     "value_max": 100,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "logarithmic",
-                    "score_points": [
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        20,
-                        1
-                      ],
-                      [
-                        40,
-                        2
-                      ],
-                      [
-                        60,
-                        3
-                      ],
-                      [
-                        75,
-                        4
-                      ],
-                      [
-                        100,
-                        5
-                      ]
-                    ]
+                    "scoring_mode": "desirability",
+"lower": 1,
+"target": 100,
+"exponent": 1,
+"max_score": 5
                   },
                   {
                     "type": "mcq",
@@ -1303,7 +1030,7 @@
                     "value_max": 1000,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "worst": 1000,
                     "target": 1,
                     "max_score": 5
@@ -1325,7 +1052,7 @@
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "max_score": 5,
                     "worst": 2,
                     "target": 0.01
@@ -1353,7 +1080,7 @@
               "value_max": 1000,
               "default_value": 50,
               "step": 1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "worst": 1000,
               "target": 1,
               "max_score": 5
@@ -1430,7 +1157,7 @@
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "max_score": 5,
                     "worst": 2,
                     "target": 0.01
@@ -1455,33 +1182,11 @@
                     "value_max": 100,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "logarithmic",
-                    "score_points": [
-                      [
-                        1,
-                        0
-                      ],
-                      [
-                        20,
-                        1
-                      ],
-                      [
-                        40,
-                        2
-                      ],
-                      [
-                        60,
-                        3
-                      ],
-                      [
-                        75,
-                        4
-                      ],
-                      [
-                        100,
-                        5
-                      ]
-                    ]
+                    "scoring_mode": "desirability",
+"lower": 1,
+"target": 100,
+"exponent": 1,
+"max_score": 5
                   },
                   {
                     "type": "mcq",
@@ -1523,7 +1228,7 @@
                     "value_max": 1000,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "worst": 1000,
                     "target": 1,
                     "max_score": 5
@@ -1545,7 +1250,7 @@
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "desirability",
+                    "scoring_mode": "log_linear",
                     "max_score": 5,
                     "worst": 2,
                     "target": 0.01
@@ -1562,38 +1267,11 @@
               "value_max": 100,
               "default_value": 90,
               "step": 1,
-              "scoring_mode": "logarithmic",
-              "score_points": [
-                [
-                  1,
-                  0
-                ],
-                [
-                  50,
-                  1
-                ],
-                [
-                  75,
-                  2
-                ],
-                [
-                  90,
-                  3
-                ],
-                [
-                  95,
-                  3.5
-                ],
-                [
-                  97,
-                  4
-                ],
-                [
-                  99.5,
-                  5
-                ]
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+"lower": 1,
+"target": 100,
+"exponent": 2,
+"max_score": 5
             },
             {
               "type": "numeric",
@@ -1602,7 +1280,7 @@
               "value_max": 300,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "max_score": 5,
               "worst": 300,
               "target": 1
@@ -1614,7 +1292,7 @@
               "value_max": 500,
               "default_value": 5,
               "step": 0.1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "max_score": 5,
               "worst": 500,
               "target": 0.5
@@ -1638,7 +1316,7 @@
               "value_max": 1000,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "desirability",
+              "scoring_mode": "log_linear",
               "max_score": 5,
               "worst": 1,
               "target": 1000
@@ -1696,10 +1374,10 @@
                 "value_max": 1000,
                 "default_value": 100,
                 "step": 1,
-                "scoring_mode": "desirability",
+                "scoring_mode": "log_linear",
                 "max_score": 5,
                 "worst": 10,
-                "target": 1000
+                "target": 100
               }
             },
             {
@@ -1743,40 +1421,11 @@
               "value_max": 100,
               "default_value": 50,
               "step": 1,
-              "scoring_mode": "stepwise",
-              "score_ranges": [
-                {
-                  "min": 0,
-                  "max": 5,
-                  "score": 0
-                },
-                {
-                  "min": 5,
-                  "max": 20,
-                  "score": 1
-                },
-                {
-                  "min": 20,
-                  "max": 40,
-                  "score": 2
-                },
-                {
-                  "min": 40,
-                  "max": 60,
-                  "score": 3
-                },
-                {
-                  "min": 60,
-                  "max": 80,
-                  "score": 4
-                },
-                {
-                  "min": 80,
-                  "max": 100,
-                  "score": 5
-                }
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+"lower": 0,
+"target": 100,
+"exponent": 1,
+"max_score": 5
             },
             {
               "type": "numeric",
@@ -1785,40 +1434,11 @@
               "value_max": 100,
               "default_value": 0.3,
               "step": 0.01,
-              "scoring_mode": "stepwise",
-              "score_ranges": [
-                {
-                  "min": 0,
-                  "max": 0.1,
-                  "score": 5
-                },
-                {
-                  "min": 0.1,
-                  "max": 0.2,
-                  "score": 4
-                },
-                {
-                  "min": 0.2,
-                  "max": 0.4,
-                  "score": 3
-                },
-                {
-                  "min": 0.4,
-                  "max": 0.6,
-                  "score": 2
-                },
-                {
-                  "min": 0.6,
-                  "max": 1,
-                  "score": 1
-                },
-                {
-                  "min": 1,
-                  "max": 100,
-                  "score": 0
-                }
-              ],
-              "max_score": 5
+              "scoring_mode": "desirability",
+"lower": 10,
+"target": 0,
+"exponent": 1,
+"max_score": 5
             },
             {
               "type": "mcq",

@@ -1,6 +1,9 @@
+
 """Scoring and score-color helpers for POLES."""
+
 import numpy as np
 from matplotlib.colors import LinearSegmentedColormap, to_hex
+
 
 ANSWER_PALETTE = [
     "#F5222D",
@@ -55,54 +58,76 @@ def get_numeric_color(score_value, max_score):
     return to_hex(cmap(normalized))
 
 
-
-
 def get_numeric_score(value, question):
     """
-    Calculate a numeric-answer score using logarithmic
-    interpolation or stepwise scoring.
-
-    Logarithmic scores can be increasing or decreasing.
-    Input values must be positive and strictly increasing.
+    Calculate a numeric-answer score using:
+    - desirability: Derringer-Suich power function
+    - log_linear: linear interpolation in logarithmic space
+    - logarithmic: interpolation between anchor points
+    - stepwise: interval-based scoring
     """
-
-    import numpy as np
 
     value = float(value)
     mode = question.get("scoring_mode", "logarithmic")
 
-    if mode in ("desirability", "log_linear"):
-        # One-sided desirability function (Derringer and Suich, 1980)
-        # applied to y = log10(value):
-        #     d = clip((y - y_worst) / (y_target - y_worst), 0, 1) ** r
-        #     score = max_score * d
-        # "worst" gives 0 points, "target" gives max_score points.
-        # r = 1 (default) is linear in log10(value).
+    # ==========================================
+    # DERRINGER-SUICH DESIRABILITY
+    # ==========================================
+
+    if mode == "desirability":
+
+        lower = float(question["lower"])
+        target = float(question["target"])
+        max_score = float(question.get("max_score", 5))
+        exponent = float(question.get("exponent", 1.0))
+
+        if lower >= target or exponent <= 0:
+            raise ValueError(
+                "lower must be smaller than target, "
+                "and exponent must be positive."
+            )
+
+        fraction = (value - lower) / (target - lower)
+
+        desirability = (
+            float(np.clip(fraction, 0.0, 1.0)) ** exponent
+        )
+
+        return float(max_score * desirability)
+
+    # ==========================================
+    # LOG-LINEAR
+    # ==========================================
+
+    if mode == "log_linear":
+
         worst = float(question["worst"])
         target = float(question["target"])
         max_score = float(question.get("max_score", 5))
-        r = float(question.get("r", 1.0))
 
-        if worst <= 0 or target <= 0 or worst == target or r <= 0:
+        if worst <= 0 or target <= 0 or worst == target:
             raise ValueError(
-                "worst and target must be positive and different, "
-                "and r must be positive."
+                "worst and target must be positive and different."
             )
 
         if value <= 0:
-            # log10(0) is undefined: best if lower is better.
             return max_score if target < worst else 0.0
 
         fraction = (
-            (np.log10(value) - np.log10(worst))
-            / (np.log10(target) - np.log10(worst))
+            np.log(value / worst)
+            / np.log(target / worst)
         )
 
-        d = float(np.clip(fraction, 0.0, 1.0)) ** r
+        return float(
+            max_score * np.clip(fraction, 0.0, 1.0)
+        )
 
-        return float(max_score * d) + 0.0
+    # ==========================================
+    # LOGARITHMIC ANCHOR POINTS
+    # ==========================================
 
     if mode == "logarithmic":
+
         points = question.get("score_points")
 
         if not points or len(points) < 2:
@@ -111,7 +136,6 @@ def get_numeric_score(value, question):
             )
 
         if value <= 0:
-            # log10(0) is undefined: use the first anchor point.
             return float(points[0][1])
 
         x_values = [float(p[0]) for p in points]
@@ -142,7 +166,6 @@ def get_numeric_score(value, question):
                 "Scores must be between 0 and max_score."
             )
 
-        # Scores may increase or decrease.
         return float(
             np.interp(
                 np.log10(value),
@@ -151,7 +174,12 @@ def get_numeric_score(value, question):
             )
         )
 
+    # ==========================================
+    # STEPWISE
+    # ==========================================
+
     elif mode == "stepwise":
+
         ranges = question.get("score_ranges")
 
         if not ranges:
@@ -160,6 +188,7 @@ def get_numeric_score(value, question):
             )
 
         for i, r in enumerate(ranges):
+
             lower = float(r["min"])
             upper = float(r["max"])
             score = float(r["score"])
@@ -176,6 +205,7 @@ def get_numeric_score(value, question):
         )
 
     else:
+
         raise ValueError(
             f"Unknown scoring mode: {mode}"
         )
@@ -210,7 +240,6 @@ def get_numeric_max_score(question):
     raise ValueError(
         f"Unknown scoring_mode '{mode}'."
     )
-
 
 
 def category_label(
