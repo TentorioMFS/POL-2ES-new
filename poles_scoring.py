@@ -76,24 +76,39 @@ def get_numeric_score(value, question):
 
     if mode == "desirability":
 
-        lower = float(question["lower"])
-        target = float(question["target"])
-        max_score = float(question.get("max_score", 5))
-        exponent = float(question.get("exponent", 1.0))
+     target = float(question["target"])
+     max_score = float(question.get("max_score", 5))
+     exponent = float(question.get("exponent", 1.0))
 
-        if lower >= target or exponent <= 0:
-            raise ValueError(
-                "lower must be smaller than target, "
-                "and exponent must be positive."
-            )
+    if exponent <= 0:
+        raise ValueError("Exponent must be positive.")
+
+    if "lower" in question:
+        lower = float(question["lower"])
+
+        if lower >= target:
+            raise ValueError("lower must be smaller than target.")
 
         fraction = (value - lower) / (target - lower)
 
-        desirability = (
-            float(np.clip(fraction, 0.0, 1.0)) ** exponent
+    elif "upper" in question:
+        upper = float(question["upper"])
+
+        if upper <= target:
+            raise ValueError("upper must be greater than target.")
+
+        fraction = (upper - value) / (upper - target)
+
+    else:
+        raise ValueError(
+            "Desirability requires lower or upper."
         )
 
-        return float(max_score * desirability)
+    desirability = (
+        float(np.clip(fraction, 0.0, 1.0)) ** exponent
+    )
+
+    return float(max_score * desirability)
 
     # ==========================================
     # LOG-LINEAR

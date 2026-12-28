@@ -405,19 +405,19 @@
 "exponent": 1,
 "max_score": 5
             },
-            {
-              "type": "numeric",
-              "question": "4) Mass-based waste generation during diluent preparation (E-factor)",
-              "value_min": 0,
-              "value_max": 100,
-              "default_value": 0.3,
-              "step": 0.01,
-              "scoring_mode": "desirability",
-"lower": 10,
-"target": 0,
-"exponent": 1,
-"max_score": 5
-            },
+{
+  "type": "numeric",
+  "question": "4) Mass-based waste generation during diluent preparation (E-factor)",
+  "value_min": 0,
+  "value_max": 100,
+  "default_value": 5,
+  "step": 0.1,
+  "scoring_mode": "desirability",
+  "max_score": 5,
+  "target": 0,
+  "upper": 10,
+  "exponent": 1
+},
             {
               "type": "mcq",
               "question": "5) Reusability of the organic phase after extraction",
@@ -806,19 +806,19 @@
                 "All components are unclassified or present only minor hazards": 5
               }
             },
-            {
-              "type": "numeric",
-              "question": "2) Mass-based waste generation during aqueous phase preparation (E-factor)",
-              "value_min": 0,
-              "value_max": 100,
-              "default_value": 0.3,
-              "step": 0.01,
-              "scoring_mode": "desirability",
-"lower": 10,
-"target": 0,
-"exponent": 1,
-"max_score": 5
-            },
+{
+  "type": "numeric",
+  "question": "2) Mass-based waste generation during aqueous phase preparation (E-factor)",
+  "value_min": 0,
+  "value_max": 100,
+  "default_value": 5,
+  "step": 0.1,
+  "scoring_mode": "desirability",
+  "max_score": 5,
+  "target": 0,
+  "upper": 10,
+  "exponent": 1
+},
             {
               "type": "mcq",
               "question": "3) Environmental persistence and biodegradability of aqueous phase components",
@@ -1427,19 +1427,19 @@
 "exponent": 1,
 "max_score": 5
             },
-            {
-              "type": "numeric",
-              "question": "4) Mass-based waste generation during preparation of the biphasic extraction system (E-factor)",
-              "value_min": 0,
-              "value_max": 100,
-              "default_value": 0.3,
-              "step": 0.01,
-              "scoring_mode": "desirability",
-"lower": 10,
-"target": 0,
-"exponent": 1,
-"max_score": 5
-            },
+{
+  "type": "numeric",
+  "question": "4) Mass-based waste generation during preparation of the biphasic extraction system (E-factor)",
+  "value_min": 0,
+  "value_max": 100,
+  "default_value": 5,
+  "step": 0.1,
+  "scoring_mode": "desirability",
+  "max_score": 5,
+  "target": 0,
+  "upper": 10,
+  "exponent": 1
+},
             {
               "type": "mcq",
               "question": "5) Reusability of the organic phase after extraction",
