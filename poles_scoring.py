@@ -76,39 +76,45 @@ def get_numeric_score(value, question):
 
     if mode == "desirability":
 
-     target = float(question["target"])
-     max_score = float(question.get("max_score", 5))
-     exponent = float(question.get("exponent", 1.0))
+        target = float(question["target"])
+        max_score = float(question.get("max_score", 5))
+        exponent = float(question.get("exponent", 1.0))
 
-    if exponent <= 0:
-        raise ValueError("Exponent must be positive.")
+        if exponent <= 0:
+            raise ValueError("Exponent must be positive.")
 
-    if "lower" in question:
-        lower = float(question["lower"])
+        if "lower" in question:
 
-        if lower >= target:
-            raise ValueError("lower must be smaller than target.")
+            lower = float(question["lower"])
 
-        fraction = (value - lower) / (target - lower)
+            if lower >= target:
+                raise ValueError(
+                    "lower must be smaller than target."
+                )
 
-    elif "upper" in question:
-        upper = float(question["upper"])
+            fraction = (value - lower) / (target - lower)
 
-        if upper <= target:
-            raise ValueError("upper must be greater than target.")
+        elif "upper" in question:
 
-        fraction = (upper - value) / (upper - target)
+            upper = float(question["upper"])
 
-    else:
-        raise ValueError(
-            "Desirability requires lower or upper."
+            if upper <= target:
+                raise ValueError(
+                    "upper must be greater than target."
+                )
+
+            fraction = (upper - value) / (upper - target)
+
+        else:
+            raise ValueError(
+                "Desirability requires lower or upper."
+            )
+
+        desirability = (
+            float(np.clip(fraction, 0.0, 1.0)) ** exponent
         )
 
-    desirability = (
-        float(np.clip(fraction, 0.0, 1.0)) ** exponent
-    )
-
-    return float(max_score * desirability)
+        return float(max_score * desirability)
 
     # ==========================================
     # LOG-LINEAR
