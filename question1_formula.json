@@ -35,14 +35,14 @@
             {
               "type": "numeric",
               "question": "3) Time required for the preparation (minutes)",
-              "value_min": 0.1,
+              "value_min": 1,
               "value_max": 1000,
               "default_value": 5,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
-              "worst": 120,
-              "target": 5
+              "worst": 1000,
+              "target": 1
             },
             {
               "type": "mcq",
@@ -109,14 +109,14 @@
                   {
                     "type": "numeric",
                     "question": "4) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
-                    "value_min": 0.001,
+                    "value_min": 0.01,
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "max_score": 5,
-                    "worst": 2.0,
-                    "target": 0.05
+                    "worst": 2,
+                    "target": 0.01
                   }
                 ],
                 "Synthesized in the laboratory": [
@@ -206,7 +206,7 @@
                     "value_max": 1000,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "worst": 1000,
                     "target": 1,
                     "max_score": 5
@@ -224,14 +224,14 @@
                   {
                     "type": "numeric",
                     "question": "8) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
-                    "value_min": 0.001,
+                    "value_min": 0.01,
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "max_score": 5,
-                    "worst": 2.0,
-                    "target": 0.05
+                    "worst": 2,
+                    "target": 0.01
                   }
                 ]
               }
@@ -281,11 +281,11 @@
             {
               "type": "numeric",
               "question": "2) Time required to reach extraction equilibrium (minutes)",
-              "value_min": 0.1,
+              "value_min": 1,
               "value_max": 300,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
               "worst": 300,
               "target": 1
@@ -293,14 +293,14 @@
             {
               "type": "numeric",
               "question": "3) Viscosity at process temperature (mPa·s)",
-              "value_min": 0.1,
-              "value_max": 1000,
+              "value_min": 0.5,
+              "value_max": 500,
               "default_value": 5,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
-              "worst": 100,
-              "target": 1
+              "worst": 500,
+              "target": 0.5
             },
             {
               "type": "numeric",
@@ -360,7 +360,7 @@
                 "value_max": 1000,
                 "default_value": 5,
                 "step": 0.1,
-                "scoring_mode": "log_linear",
+                "scoring_mode": "desirability",
                 "max_score": 5,
                 "worst": 1,
                 "target": 1000
@@ -415,14 +415,14 @@
               "sub_question": {
                 "type": "numeric",
                 "question": "Absorbed dose at which the extraction efficiency is reduced by 5%",
-                "value_min": 1,
+                "value_min": 10,
                 "value_max": 1000,
                 "default_value": 100,
                 "step": 1,
-                "scoring_mode": "log_linear",
+                "scoring_mode": "desirability",
                 "max_score": 5,
-                "worst": 39.99999825444398,
-                "target": 395.2847174828943
+                "worst": 10,
+                "target": 1000
               }
             },
             {
@@ -431,14 +431,14 @@
               "sub_question": {
                 "type": "numeric",
                 "question": "Absorbed dose at which the separation factor (SF) decreases by 10%",
-                "value_min": 1,
+                "value_min": 10,
                 "value_max": 1000,
                 "default_value": 100,
                 "step": 1,
-                "scoring_mode": "log_linear",
+                "scoring_mode": "desirability",
                 "max_score": 5,
-                "worst": 25,
-                "target": 500
+                "worst": 10,
+                "target": 1000
               }
             }
           ],
@@ -593,7 +593,7 @@
               "value_max": 1000,
               "default_value": 50,
               "step": 1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "worst": 1000,
               "target": 1,
               "max_score": 5
@@ -666,14 +666,14 @@
                   {
                     "type": "numeric",
                     "question": "4) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
-                    "value_min": 0.001,
+                    "value_min": 0.01,
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "max_score": 5,
-                    "worst": 1.0098750818524602,
-                    "target": 0.02214201892715257
+                    "worst": 2,
+                    "target": 0.01
                   }
                 ],
                 "Synthesized in the laboratory": [
@@ -763,7 +763,7 @@
                     "value_max": 1000,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "worst": 1000,
                     "target": 1,
                     "max_score": 5
@@ -781,14 +781,14 @@
                   {
                     "type": "numeric",
                     "question": "8) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
-                    "value_min": 0.001,
+                    "value_min": 0.01,
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "max_score": 5,
-                    "worst": 1.0098750818524602,
-                    "target": 0.02214201892715257
+                    "worst": 2,
+                    "target": 0.01
                   }
                 ]
               }
@@ -870,11 +870,11 @@
             {
               "type": "numeric",
               "question": "3) Separation between the target element and the main interferent (SF) under process conditions",
-              "value_min": 0.1,
-              "value_max": 5000,
+              "value_min": 1,
+              "value_max": 1000,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
               "worst": 1,
               "target": 1000
@@ -882,11 +882,11 @@
             {
               "type": "numeric",
               "question": "4) Time required to reach extraction equilibrium (minutes)",
-              "value_min": 0.1,
+              "value_min": 1,
               "value_max": 300,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
               "worst": 300,
               "target": 1
@@ -1005,13 +1005,13 @@
                   "type": "numeric",
                   "question": "5b) Absorbed dose at which the separation factor (SF) shows a 10% variation",
                   "value_min": 1,
-                  "value_max": 1000,
+                  "value_max": 300,
                   "default_value": 100,
                   "step": 1,
-                  "scoring_mode": "log_linear",
+                  "scoring_mode": "desirability",
                   "max_score": 5,
                   "worst": 1,
-                  "target": 100
+                  "target": 300
                 }
               ]
             }
@@ -1132,14 +1132,14 @@
             {
               "type": "numeric",
               "question": "3) Time required for the preparation (minutes)",
-              "value_min": 0.1,
+              "value_min": 1,
               "value_max": 1000,
               "default_value": 5,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
-              "worst": 120,
-              "target": 5
+              "worst": 1000,
+              "target": 1
             },
             {
               "type": "mcq",
@@ -1206,14 +1206,14 @@
                   {
                     "type": "numeric",
                     "question": "4) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
-                    "value_min": 0.001,
+                    "value_min": 0.01,
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "max_score": 5,
-                    "worst": 2.0,
-                    "target": 0.05
+                    "worst": 2,
+                    "target": 0.01
                   }
                 ],
                 "Synthesized in the laboratory": [
@@ -1303,7 +1303,7 @@
                     "value_max": 1000,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "worst": 1000,
                     "target": 1,
                     "max_score": 5
@@ -1321,14 +1321,14 @@
                   {
                     "type": "numeric",
                     "question": "8) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
-                    "value_min": 0.001,
+                    "value_min": 0.01,
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "max_score": 5,
-                    "worst": 2.0,
-                    "target": 0.05
+                    "worst": 2,
+                    "target": 0.01
                   }
                 ]
               }
@@ -1353,7 +1353,7 @@
               "value_max": 1000,
               "default_value": 50,
               "step": 1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "worst": 1000,
               "target": 1,
               "max_score": 5
@@ -1426,14 +1426,14 @@
                   {
                     "type": "numeric",
                     "question": "4) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
-                    "value_min": 0.001,
+                    "value_min": 0.01,
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "max_score": 5,
-                    "worst": 1.0098750818524602,
-                    "target": 0.02214201892715257
+                    "worst": 2,
+                    "target": 0.01
                   }
                 ],
                 "Synthesized in the laboratory": [
@@ -1523,7 +1523,7 @@
                     "value_max": 1000,
                     "default_value": 50,
                     "step": 1,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "worst": 1000,
                     "target": 1,
                     "max_score": 5
@@ -1541,14 +1541,14 @@
                   {
                     "type": "numeric",
                     "question": "8) Ligand concentration required to achieve the target extraction efficiency (mol/L)",
-                    "value_min": 0.001,
+                    "value_min": 0.01,
                     "value_max": 2,
                     "default_value": 0.3,
                     "step": 0.001,
-                    "scoring_mode": "log_linear",
+                    "scoring_mode": "desirability",
                     "max_score": 5,
-                    "worst": 1.0098750818524602,
-                    "target": 0.02214201892715257
+                    "worst": 2,
+                    "target": 0.01
                   }
                 ]
               }
@@ -1598,11 +1598,11 @@
             {
               "type": "numeric",
               "question": "2) Time required to reach extraction equilibrium (minutes)",
-              "value_min": 0.1,
+              "value_min": 1,
               "value_max": 300,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
               "worst": 300,
               "target": 1
@@ -1610,14 +1610,14 @@
             {
               "type": "numeric",
               "question": "3) Viscosity at process temperature (mPa·s)",
-              "value_min": 0.1,
-              "value_max": 1000,
+              "value_min": 0.5,
+              "value_max": 500,
               "default_value": 5,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
-              "worst": 100,
-              "target": 1
+              "worst": 500,
+              "target": 0.5
             },
             {
               "type": "mcq",
@@ -1634,11 +1634,11 @@
             {
               "type": "numeric",
               "question": "5) Separation between the target element and the main interferent (SF) under process conditions",
-              "value_min": 0.1,
-              "value_max": 5000,
+              "value_min": 1,
+              "value_max": 1000,
               "default_value": 10,
               "step": 0.1,
-              "scoring_mode": "log_linear",
+              "scoring_mode": "desirability",
               "max_score": 5,
               "worst": 1,
               "target": 1000
@@ -1692,14 +1692,14 @@
               "sub_question": {
                 "type": "numeric",
                 "question": "Absorbed dose at which extraction of the target element in the required phase decreases by 5% (kGy)",
-                "value_min": 1,
+                "value_min": 10,
                 "value_max": 1000,
                 "default_value": 100,
                 "step": 1,
-                "scoring_mode": "log_linear",
+                "scoring_mode": "desirability",
                 "max_score": 5,
-                "worst": 1,
-                "target": 500
+                "worst": 10,
+                "target": 1000
               }
             },
             {
