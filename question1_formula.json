@@ -260,7 +260,7 @@
               "value_max": 100,
               "default_value": 50,
               "step": 1,
-              "scoring_mode": "desiderability",
+              "scoring_mode": "desirability",
               "max_score": 5,
               "lower": 1,
               "target": 100,
