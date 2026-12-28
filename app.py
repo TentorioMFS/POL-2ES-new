@@ -428,9 +428,25 @@ for category, category_content in CATEGORIES.items():
             if value is not None:
 
                 try:
-                    st.write("DEBUG QUESTION:", q.get("question"))
-                    st.write("DEBUG MODE:", q.get("scoring_mode"))
-                    st.write("DEBUG CONFIG:", q)
+                    st.write("STEP 1: get_numeric_score")
+
+                    score_value = get_numeric_score(value, q)
+
+                    st.write("STEP 1 OK:", score_value)
+
+                    st.write("STEP 2: get_numeric_max_score")
+
+                    max_value = get_numeric_max_score(q)
+
+                    st.write("STEP 2 OK:", max_value)
+
+                    st.write("STEP 3: get_numeric_color")
+
+                    color = get_numeric_color(score_value, max_value)
+
+                    st.write("STEP 3 OK:", color)
+                    
+                    
                     score_value = get_numeric_score(
                         value, q
                     )
